@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "requiredContact": [
+    "surname_",
+    "name_",
+    "e-mail",
+    "lieferort"
+  ],
+  "fields": [
+    {
+      "key": "salutation",
+      "label": "Anrede",
+      "group": "contact",
+      "kind": "option",
+      "options": [
+        "Herr",
+        "Frau"
+      ]
+    },
+    {
+      "key": "surname_",
+      "label": "Name",
+      "group": "contact",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "key": "name_",
+      "label": "Vorname",
+      "group": "contact",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "key": "e-mail",
+      "label": "E-mail",
+      "group": "contact",
+      "kind": "email",
+      "required": true
+    },
+    {
+      "key": "tel",
+      "label": "Telefon",
+      "group": "contact",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "key": "lieferort",
+      "label": "PLZ",
+      "group": "contact",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "key": "art_der_treppe",
+      "label": "Art der Treppe",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Holzwangentreppe",
+        "Stahlwangentreppe",
+        "Kragarmtreppe",
+        "Faltwerktreppe",
+        "Mittelholmtreppe",
+        "Faltwerkoptiktreppe",
+        "Beton"
+      ],
+      "default": "Holzwangentreppe"
+    },
+    {
+      "key": "stufen",
+      "label": "Stufen",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Stufen eingestemmt",
+        "Stufen Aufgesattelt"
+      ],
+      "default": "Stufen eingestemmt"
+    },
+    {
+      "key": "setzstufen",
+      "label": "Setzstufen",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "default": "Nein"
+    },
+    {
+      "key": "brustungsgelandertyp",
+      "label": "Brustungsgelandertyp",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Ohne geländer",
+        "Standard Holz",
+        "Stahlstäbe",
+        "Relinggeländer",
+        "Glas mit Holz",
+        "Glas mit Edelstahl",
+        "Glas mit Stahlprofil",
+        "Sicherheitsglas seitlich befestigt",
+        "Sicherheitsglas eingelassen",
+        "Vollholzgeländer"
+      ],
+      "default": "Ohne geländer"
+    },
+    {
+      "key": "holzcolor",
+      "label": "Farbe",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Holz",
+        "Anthrazit",
+        "Weiss"
+      ],
+      "default": "Holz"
+    },
+    {
+      "key": "treppenhohe",
+      "label": "Treppenhöhe",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "1 Stufe (0-18cm)",
+        "2 Stufen (19-37cm)",
+        "3 Stufen (38-56cm)",
+        "4 Stufen (57-75cm)",
+        "5 Stufen (76-94cm)",
+        "6 Stufen (95-113cm)",
+        "7 Stufen (114-132cm)",
+        "8 Stufen (133-151cm)",
+        "9 Stufen (152-170cm)",
+        "10 Stufen (171-189cm)",
+        "11 Stufen (190-208cm)",
+        "12 Stufen (209-228cm)",
+        "13 Stufen (229-247cm)",
+        "14 Stufen (248-266cm)",
+        "15 Stufen (267-285cm)",
+        "16 Stufen (286-304cm)",
+        "17 Stufen (305-323cm)",
+        "18 Stufen (324-342cm)",
+        "19 Stufen (343-360cm)",
+        "20 Stufen (361-378cm)",
+        "21 Stufen (379-397cm)",
+        "22 Stufen (398-416cm)"
+      ],
+      "default": "15 Stufen (267-285cm)"
+    },
+    {
+      "key": "brustungsgelanderlange",
+      "label": "Brustungsgelanderlange [LFDM.]",
+      "group": "stairs",
+      "kind": "number",
+      "default": "0"
+    },
+    {
+      "key": "holzart",
+      "label": "Holzart",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Kiefer",
+        "Buche",
+        "Esche",
+        "Ahorn",
+        "Eiche",
+        "Kirsche"
+      ],
+      "default": "Buche"
+    },
+    {
+      "key": "form",
+      "label": "Form",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "Gerade",
+        "1/4 gewendelt",
+        "2*1/4 gewendelt",
+        "1/2 gewendelt",
+        "1/2 gewendelt mit Podest",
+        "Spindeltreppe"
+      ],
+      "default": "Gerade"
+    },
+    {
+      "key": "anzahl_der_treppen",
+      "label": "Anzahl der Treppen",
+      "group": "stairs",
+      "kind": "option",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "mehr"
+      ],
+      "default": "1"
+    },
+    {
+      "key": "montagetermin",
+      "label": "Montagetermin",
+      "group": "other",
+      "kind": "option",
+      "options": [
+        "innerhalb von 3 Monaten",
+        "innerhalb von 6 Monaten",
+        "mehr als in 6 Monaten"
+      ]
+    },
+    {
+      "key": "info",
+      "label": "Fragen / Infos",
+      "group": "other",
+      "kind": "text"
+    }
+  ]
+}
