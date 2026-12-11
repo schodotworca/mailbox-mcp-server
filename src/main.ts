@@ -1,3 +1,6 @@
+import { ChatAimService } from "./aim/ChatAimService.js";
+import { createPanelClient } from "./aim/panelRuntime.js";
+import { createAimTools, handleAimTool, isAimTool } from "./tools/aimTools.js";
 import { MemoryMonitor } from "./services/MemoryMonitor.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -235,6 +238,7 @@ class MailboxMcpServer {
   }
 
   private setupToolHandlers(): void {
+    const aim = new ChatAimService(this.emailService, createPanelClient(), this.config.email.user);
     this.server.setRequestHandler(ListToolsRequestSchema, () => {
       // Tool definitions are synchronous
       const emailTools = createEmailTools(this.emailService, this.smtpService);
@@ -242,7 +246,7 @@ class MailboxMcpServer {
       const sieveTools = getSieveTools();
 
       return {
-        tools: [...emailTools, ...calendarTools, ...sieveTools],
+        tools: [...emailTools, ...calendarTools, ...sieveTools, ...createAimTools()],
       };
     });
 
@@ -256,16 +260,18 @@ class MailboxMcpServer {
           operation: "callTool",
           service: "toolHandler",
         },
-        { tool: name, args },
+        isAimTool(name) ? { tool: name } : { tool: name, args },
       );
 
       // Filter out invalid UUID parameters that Claude Desktop might pass
-      const cleanArgs = this.sanitizeArgs(args as Record<string, unknown>);
+      const cleanArgs = isAimTool(name) ? (args ?? {}) : this.sanitizeArgs(args as Record<string, unknown>);
 
       try {
         let result: CallToolResult;
 
-        if (isEmailTool(name)) {
+        if (isAimTool(name)) {
+          result = await handleAimTool(name, cleanArgs, aim);
+        } else if (isEmailTool(name)) {
           result = await handleEmailTool(
             name,
             cleanArgs,
@@ -288,15 +294,15 @@ class MailboxMcpServer {
         }
 
         // Record successful execution
-        const metrics = timer.end(true);
+        const metrics = timer.end(!result.isError);
         this.logger.info(
-          `Tool executed successfully: ${name}`,
+          `Tool completed: ${name}`,
           {
             operation: "callTool",
             service: "toolHandler",
             duration: metrics.duration,
           },
-          { tool: name, success: true },
+          { tool: name, success: !result.isError },
         );
 
         return result;
@@ -312,7 +318,7 @@ class MailboxMcpServer {
             ? ErrorUtils.toMCPError(error, {
                 operation: `call_tool:${name}`,
                 service: "MailboxMcpServer",
-                details: { tool: name, args: cleanArgs },
+                details: isAimTool(name) ? { tool: name } : { tool: name, args: cleanArgs },
               })
             : new ValidationError(String(error), "unknown", error);
 

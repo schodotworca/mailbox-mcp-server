@@ -1,3 +1,18 @@
+# Current status — ChatGPT mode (2026-12-11)
+
+This section supersedes the historical audit below. User chose manual ChatGPT
+analysis without an OpenAI API key; autonomous 07:00 work is postponed. Attachments
+are excluded. Panel repo is charoitt/holztreppenauspolen-preise-panel; code was
+reviewed at fd530b4. User ran the deployed read-only check successfully:
+connected=true, schemaVersion=1, fieldCount=18, phoneRequired=false.
+Commit 10be2db was published to main and deployed with user approval; rollback
+3519f38 is preserved remotely at rollback/pre-aim-20261210.
+
+The next implementation adds schema, quote-preview and gated save MCP tools.
+See AIM-CHATGPT.md for operation, persistent-state requirements and limitations.
+It is not yet a production-tested quote workflow. The original audit follows
+as historical evidence, not as the current list of blockers.
+
 # AIM — audit and implementation status (2026-12-10)
 
 ## Checkpoint and scope
